@@ -1,29 +1,31 @@
 # vim: set expandtab ts=2 sw=2 nowrap ft=sh ff=unix : */
-# load zplug
-source "${HOME}/.zplug/init.zsh"
+# load zplug (cloned by `mise bootstrap`; skip it until then)
+if [[ -f "${HOME}/.zplug/init.zsh" ]]; then
+  source "${HOME}/.zplug/init.zsh"
 
-zplug "chrissicool/zsh-256color", use:"zsh-256color.plugin.zsh"
-zplug "zsh-users/zsh-completions", lazy:true
-zplug "zsh-users/zsh-autosuggestions", lazy:true
+  zplug "chrissicool/zsh-256color", use:"zsh-256color.plugin.zsh"
+  zplug "zsh-users/zsh-completions", lazy:true
+  zplug "zsh-users/zsh-autosuggestions", lazy:true
 
-# zplug "sorin-ionescu/prezto"
+  # zplug "sorin-ionescu/prezto"
 
-# bundles from the default repo
-zplug "plugins/brew", from:oh-my-zsh, if:"which brew", lazy:true
-zplug "plugins/git", from:oh-my-zsh, if:"which git", lazy:true
+  # bundles from the default repo
+  zplug "plugins/brew", from:oh-my-zsh, if:"which brew", lazy:true
+  zplug "plugins/git", from:oh-my-zsh, if:"which git", lazy:true
 
-zplug "themes/robbyrussell", from:oh-my-zsh
-zplug "lib/clipboard", from:oh-my-zsh, if:"[[ $OSTYPE == *darwin* ]]", lazy:true
+  zplug "themes/robbyrussell", from:oh-my-zsh
+  zplug "lib/clipboard", from:oh-my-zsh, if:"[[ $OSTYPE == *darwin* ]]", lazy:true
 
-# syntax highlighting
-zplug "zsh-users/zsh-syntax-highlighting"
+  # syntax highlighting
+  zplug "zsh-users/zsh-syntax-highlighting"
 
-# hisotry
-zplug "zsh-users/zsh-history-substring-search", lazy:true
+  # hisotry
+  zplug "zsh-users/zsh-history-substring-search", lazy:true
 
-if ! zplug check --verbose; then
-  zplug install
+  if ! zplug check --verbose; then
+    zplug install
+  fi
+
+  # zplug load --verbose
+  zplug load
 fi
-
-# zplug load --verbose
-zplug load

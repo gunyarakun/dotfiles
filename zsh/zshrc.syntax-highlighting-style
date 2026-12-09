@@ -1,4 +1,6 @@
 # For zsh-syntax-highlighting
+# declare it as an associative array even when the plugin is not loaded (no zplug yet)
+typeset -gA ZSH_HIGHLIGHT_STYLES
 if [[ "$(tput colors)" == "256" ]]; then
     ZSH_HIGHLIGHT_STYLES[default]=none
     ZSH_HIGHLIGHT_STYLES[unknown-token]=fg=160
