@@ -70,8 +70,6 @@ stderr_path = "~/Library/Logs/mise-packages-upgrade.log"
 "brew-cask:visual-studio-code" = "latest"
 # Multimedia player
 "brew-cask:vlc" = "latest"
-# GPU-accelerated cross-platform terminal emulator and multiplexer
-"brew-cask:wezterm" = "latest"
 # Video communication and virtual meeting platform
 "brew-cask:zoom" = "latest"
 # Writes your git commit messages for you with AI

@@ -20,8 +20,6 @@
 "~/.vim" = "vim/vim"
 # ghostty
 "~/.config/ghostty/config" = "ghostty/config"
-# wezterm
-"~/.wezterm.lua" = { source = "wezterm/wezterm.lua", mode = "copy" }
 # tmux
 "~/.tmux.conf" = "tmux/tmux.conf"
 # herdr
