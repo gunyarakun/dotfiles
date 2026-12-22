@@ -5,7 +5,7 @@
 	path = .gitconfig.local
 [core]
 	editor = vim
-	excludesfile = $HOME/.gitignore_global
+	excludesfile = ~/.gitignore_global
 	precomposeUnicode = true
 [interactive]
 	diffFilter = delta --color-only
@@ -34,9 +34,6 @@
 [mergetool "sourcetree"]
 	cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
-[filter "media"]
-	clean = git-media-clean %f
-	smudge = git-media-smudge %f
 [ghq]
 	root = ~/dev/src
 [init]
