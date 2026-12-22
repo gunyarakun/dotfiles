@@ -18,6 +18,8 @@
 # vim
 "~/.vimrc" = "vim/vimrc"
 "~/.vim" = "vim/vim"
+# ghostty
+"~/.config/ghostty/config" = "ghostty/config"
 # wezterm
 "~/.wezterm.lua" = { source = "wezterm/wezterm.lua", mode = "copy" }
 # tmux
