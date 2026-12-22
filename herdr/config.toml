@@ -1,5 +1,8 @@
 # herdr: https://herdr.dev/docs/configuration/
-# Only the prefix differs from the defaults; check live bindings with prefix+?.
+# Only the prefix differs from the default keys; check live bindings with prefix+?.
+
+# Skip the first-run guide
+onboarding = false
 
 [keys]
 # Same prefix as tmux. ctrl+b (the default) is taken by Claude Code
