@@ -39,8 +39,13 @@ Dir.glob("**/*") do |f|
     tempf = base + '.h265.temp.mp4'
     targetf = base + '.h265.mp4'
 
+    if File.exist?(targetf)
+      puts "#{f}: Skip because #{targetf} already exists"
+      next
+    end
+
     puts "#{f}: #{options}"
-    if system('ffmpeg', '-i', f, *options, tempf)
+    if system('ffmpeg', '-y', '-i', f, *options, tempf)
       stat = File::Stat.new(f)
 
       begin
@@ -58,7 +63,7 @@ Dir.glob("**/*") do |f|
 
       File.delete(f)
     else
-      File.delete(tempf)
+      FileUtils.rm_f(tempf)
     end
   end
 end

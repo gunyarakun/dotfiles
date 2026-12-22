@@ -24,6 +24,10 @@ for path in paths:
     pre, ext = os.path.splitext(path)
     if ext != '.jpg':
         new_path = pre + '.jpg'
+        # samefile: a.JPG and a.jpg are the same file on a case-insensitive filesystem
+        if os.path.exists(new_path) and not os.path.samefile(path, new_path):
+            print(f'{path}: Skip because {new_path} already exists')
+            continue
         os.rename(path, new_path)
     else:
         new_path = path

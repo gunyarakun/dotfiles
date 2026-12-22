@@ -18,9 +18,20 @@ Dir.glob("**/*") do |f|
 #    next if File.exists?(done)
     if base.match(/\A\d{4}-\d{2}-\d{2} \d{2}.\d{2}.\d{2}\z/)
       creation_time = base.tr('.', ':')
-      system('ffmpeg', '-i', f, '-vcodec', 'libx265', '-metadata', "creation_time=#{creation_time}", outf)
+      if File.exist?(outf)
+        puts "#{f}: Skip because #{outf} already exists"
+        next
+      end
 
-      FileUtils.rm(f)
+      # Encode to a temp file so that a failed run never leaves a broken outf
+      tempf = File.join('mp4', base + '.temp.mp4')
+      if system('ffmpeg', '-y', '-i', f, '-vcodec', 'libx265', '-metadata', "creation_time=#{creation_time}", tempf)
+        File.rename(tempf, outf)
+        FileUtils.rm(f)
+      else
+        puts "#{f}: Failed to encode; keep the original"
+        FileUtils.rm_f(tempf)
+      end
     end
   end
 end

@@ -1,6 +1,11 @@
 #!/bin/sh
 msg=${1:-"First commit"}
 
+if git rev-parse --git-dir > /dev/null 2>&1; then
+  echo "error: already in a git repository" >&2
+  exit 1
+fi
+
 git init
 tree_hash=$(git write-tree)
 commit_hash=$(echo "$msg" | git commit-tree $tree_hash)
