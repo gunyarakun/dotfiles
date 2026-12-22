@@ -7,9 +7,13 @@ ghq = "latest"
 go = "latest"
 herdr = "latest"
 node = "lts"
+# DeepSeek Harness agent CLI (dsh); pinned to the alpha line, which has the official timeline plugin
+"npm:@deepseek-ai/dsh" = "0.2.3-alpha.2"
 "npm:@pfnet-research/pfpdf" = { version = "latest", allow_low_downloads = true }
 opencode = "latest"
 peco = "latest"
+# required by `dsh plugin`
+pnpm = "latest"
 pi = "latest"
 python = "latest"
 ruby = "latest"

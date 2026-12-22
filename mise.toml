@@ -81,4 +81,6 @@ run = [
   # mise exec reads the global config linked in this run and installs missing tools
   "mise exec -- herdr plugin list | grep -qi annotate || mise exec -- herdr plugin install plannotator/herdr-annotate --yes",
   "mise exec -- pi list | grep -q '@ollama/pi-web-search' || mise exec -- pi install npm:@ollama/pi-web-search",
+  # official DSH timeline plugin; keep its version in step with npm:@deepseek-ai/dsh in mise/config.toml
+  "grep -q dsh-timeline ~/.dsh/profiles/web/package.json 2>/dev/null || mise exec -- dsh plugin --profile web add @deepseek-ai/dsh-timeline@0.2.3-alpha.2",
 ]
