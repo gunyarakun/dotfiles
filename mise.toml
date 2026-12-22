@@ -53,7 +53,6 @@ pre-dotfiles = [
 [tasks.bootstrap]
 description = "Setup steps that [dotfiles] and [tools] cannot declare"
 run = [
-  "git submodule update --init",
   # keep a machine's own starship.toml
   "[ -e ~/.config/starship.toml ] || { mkdir -p ~/.config && ln -snf '{{ config_root }}/starship.toml' ~/.config/starship.toml; }",
   # remove links left in ~/bin after a script is deleted from bin/

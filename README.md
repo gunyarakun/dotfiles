@@ -5,7 +5,7 @@ This is dotfiles for Tasuku SUENAGA a.k.a. gunyarakun.
 ## Install
 
 ```
-git clone --recursive https://github.com/gunyarakun/dotfiles.git ~/dotfiles
+git clone https://github.com/gunyarakun/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install # Homebrew check on macOS, apt/yum packages on Linux
 curl https://mise.run | sh
