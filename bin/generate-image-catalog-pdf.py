@@ -2,9 +2,9 @@
 # pip install fpdf2 Pillow
 import glob
 from fpdf import FPDF
-from PIL import Image, ExifTags
+from PIL import Image, ImageOps
 
-img_types = ('*.jpeg', '*.jpg', '*.JPG', '*.JPEG', '.png', '.PNG', '.gif', '.GIF')
+img_types = ('*.jpeg', '*.jpg', '*.JPG', '*.JPEG', '*.png', '*.PNG', '*.gif', '*.GIF')
 paths = []
 for img_type in img_types:
     paths.extend(glob.glob(f"**/{img_type}", recursive=True))
@@ -20,20 +20,12 @@ class PDF(FPDF):
     def image_table(self, paths):
         for i, path in enumerate(paths):
             x_index = i % 3
-            y_index = i % 5
+            y_index = i // 3
             x = x_index * (pdf.epw / 3)
             y = y_index * (pdf.eph / 5) + 3
 
-            im = Image.open(path)
-            exif = im._getexif()
-            if exif is not None:
-                if exif['Orientation'] == 3:
-                    im.rotate(180, expand=True)
-                elif exif['Orientation'] == 6:
-                    im.rotate(270, expand=True)
-                elif exif['Orientation'] == 8:
-                    im.rotate(90, expand=True)
-
+            # Rotate according to the EXIF orientation
+            im = ImageOps.exif_transpose(Image.open(path))
             im.thumbnail(size=(140, 140))
             self.image(im, x, y)
             self.text(x, y, path)
