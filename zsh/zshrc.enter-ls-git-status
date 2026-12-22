@@ -15,3 +15,5 @@ function do_enter() {
 }
 zle -N do_enter
 bindkey '^m' do_enter
+# Shift+Enter in Ghostty; unbound, it leaves ";2;13~" on the command line
+bindkey '^[[27;2;13~' do_enter
