@@ -37,6 +37,10 @@ require_local() {
 
 start_background() {
     require_local
+    if [ ! -d "$DS4_DIR" ]; then
+        echo "error: $DS4_DIR does not exist; clone ds4 there or set DS4_DIR" >&2
+        return 1
+    fi
     mkdir -p "$(dirname "$DS4_SERVER_LOG")" "$(dirname "$DS4_PID_FILE")"
     echo "Starting ds4-server... (log: $DS4_SERVER_LOG)" >&2
     (
@@ -49,6 +53,11 @@ start_background() {
         if server_alive; then
             echo "ds4-server is up" >&2
             return 0
+        fi
+        if ! kill -0 "$(cat "$DS4_PID_FILE")" 2>/dev/null; then
+            echo "error: ds4-server exited; check $DS4_SERVER_LOG" >&2
+            rm -f "$DS4_PID_FILE"
+            return 1
         fi
         i=$((i + 1))
         sleep 1
