@@ -52,9 +52,6 @@
     "**/yarn.lock": true
   },
   "search.showLineNumbers": true,
-  "terminal.integrated.env.osx": {
-    "FIG_NEW_SESSION": "1"
-  },
   "terminal.integrated.fontSize": 14,
   "terminal.integrated.tabs.enabled": true,
   "terminal.integrated.tabFocusMode": false,
