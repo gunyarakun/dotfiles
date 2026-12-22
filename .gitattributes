@@ -1,0 +1,5 @@
+# Keep LF even where Git for Windows sets core.autocrlf=true: CRLF breaks shell scripts
+* text=auto eol=lf
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf

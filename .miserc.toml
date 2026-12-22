@@ -1,2 +1,2 @@
-# Load mise.macos.toml only on macOS
+# Load mise.unix.toml on macOS and Linux, and mise.macos.toml only on macOS
 auto_env = true

@@ -24,6 +24,7 @@ git pull
 mise bootstrap
 ```
 
-- `mise.toml`: dotfiles shared by all machines and setup steps
+- `mise.toml`: dotfiles shared by all machines
+- `mise.unix.toml`: dotfiles and setup steps for macOS and Linux (WSL2 too)
 - `mise.macos.toml`: Homebrew / Mac App Store packages and macOS-only dotfiles
 - `mise/config.toml`: global mise tools, linked to `~/.config/mise/config.toml`
