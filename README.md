@@ -16,6 +16,15 @@ curl https://mise.run | sh
 On a new Mac, run `mise bootstrap` twice: Mac App Store apps need `mas`,
 which the first run installs.
 
+### Windows (WSL2)
+
+Run the steps above inside Ubuntu on WSL2 (`wsl --install -d Ubuntu`). Clone
+into the Linux home directory, not under `/mnt/c`, and make zsh the login
+shell with `chsh -s "$(command -v zsh)"`.
+
+Install GUI apps and fonts on the Windows side. Setup of Windows itself is not
+supported yet: do not run `mise bootstrap` there.
+
 ## Update
 
 ```

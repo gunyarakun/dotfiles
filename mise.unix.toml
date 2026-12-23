@@ -55,11 +55,12 @@ run = [
   done
   find ~/.claude/skills -maxdepth 1 -type l -lname '{{ config_root }}/agents/skills/*' ! -exec test -e {} \\; -print -delete
   """,
+  # mise_bin: mise itself is not on PATH until the shell setup linked in this run is loaded
   # default packages are only installed with a new python; install and upgrade them here too
-  "mise exec -- python -m pip install -q -U -r ~/.default-python-packages",
+  "'{{ mise_bin }}' exec -- python -m pip install -q -U -r ~/.default-python-packages",
   # mise exec reads the global config linked in this run and installs missing tools
-  "mise exec -- herdr plugin list | grep -qi annotate || mise exec -- herdr plugin install plannotator/herdr-annotate --yes",
-  "mise exec -- pi list | grep -q '@ollama/pi-web-search' || mise exec -- pi install npm:@ollama/pi-web-search",
+  "'{{ mise_bin }}' exec -- herdr plugin list | grep -qi annotate || '{{ mise_bin }}' exec -- herdr plugin install plannotator/herdr-annotate --yes",
+  "'{{ mise_bin }}' exec -- pi list | grep -q '@ollama/pi-web-search' || '{{ mise_bin }}' exec -- pi install npm:@ollama/pi-web-search",
   # official DSH timeline plugin; keep its version in step with npm:@deepseek-ai/dsh in mise/config.toml
-  "grep -q dsh-timeline ~/.dsh/profiles/web/package.json 2>/dev/null || mise exec -- dsh plugin --profile web add @deepseek-ai/dsh-timeline@0.2.3-alpha.2",
+  "grep -q dsh-timeline ~/.dsh/profiles/web/package.json 2>/dev/null || '{{ mise_bin }}' exec -- dsh plugin --profile web add @deepseek-ai/dsh-timeline@0.2.3-alpha.2",
 ]
