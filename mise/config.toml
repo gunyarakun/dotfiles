@@ -3,8 +3,8 @@
 bun = "latest"
 # JS runtime for yt-dlp (YouTube)
 deno = "latest"
-# diff.tool in git/gitconfig; macOS gets it from Homebrew, and Ubuntu does not package it
-difftastic = { version = "latest", os = ["linux"] }
+# diff.tool in git/gitconfig; macOS gets it from Homebrew
+difftastic = { version = "latest", os = ["linux", "windows"] }
 ghq = "latest"
 go = "latest"
 herdr = "latest"

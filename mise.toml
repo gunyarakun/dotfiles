@@ -1,6 +1,7 @@
 # Run `mise bootstrap` in this directory to set up the machine.
 # This file is loaded on every OS, Windows included, so keep `sh` hooks and tasks out of it.
 # macOS and Linux (WSL2 too) add mise.unix.toml, and macOS also adds mise.macos.toml.
+# Windows adds mise.windows.toml.
 
 [dotfiles]
 # mise

@@ -1,0 +1,51 @@
+# Windows-only config, loaded through auto_env in .miserc.toml.
+# Development happens in WSL2; Windows itself gets only the basics.
+
+[settings]
+# Real links, so that targets follow this repo. Needs Developer Mode.
+dotfiles.windows_symlinks = true
+
+[dotfiles]
+# vim (Vim on Windows reads ~/vimfiles; vimrc itself reads ~/.vim/rc)
+"~/vimfiles" = "vim/vim"
+# starship
+"~/.config/starship.toml" = "starship.toml"
+# vscode (merge: VS Code writes its own keys into settings.json)
+"~/AppData/Roaming/Code/User/settings.json/dotfiles" = { source = "vscode/settings.json", merge = true }
+"~/AppData/Roaming/Code/User/keybindings.json" = "vscode/keybindings.json"
+
+[tasks.bootstrap]
+description = "Setup steps that [dotfiles] and [tools] cannot declare"
+run_windows = "powershell -NoProfile -ExecutionPolicy Bypass -File powershell/setup.ps1"
+
+[bootstrap.packages]
+# Password manager that keeps all passwords secure behind one password
+"winget:AgileBits.1Password" = "latest"
+# Command-line interface for 1Password
+"winget:AgileBits.1Password.CLI" = "latest"
+# Search tool like grep and The Silver Searcher
+"winget:BurntSushi.ripgrep.MSVC" = "latest"
+# Syntax-highlighting pager for git and diff output (interactive.diffFilter in git/gitconfig)
+"winget:dandavison.delta" = "latest"
+# App to build and share containerised applications, also from WSL2
+"winget:Docker.DockerDesktop" = "latest"
+# Distributed revision control system, with the Git Bash that Claude Code hooks run in
+"winget:Git.Git" = "latest"
+# GitHub command-line tool
+"winget:GitHub.cli" = "latest"
+# Web browser
+"winget:Google.Chrome" = "latest"
+# Lightweight and flexible command-line JSON processor
+"winget:jqlang.jq" = "latest"
+# PowerShell 7
+"winget:Microsoft.PowerShell" = "latest"
+# Open-source code editor
+"winget:Microsoft.VisualStudioCode" = "latest"
+# Terminal emulator
+"winget:Microsoft.WindowsTerminal" = "latest"
+# Team communication and collaboration software
+"winget:SlackTechnologies.Slack" = "latest"
+# Cross-shell prompt for astronauts
+"winget:Starship.Starship" = "latest"
+# Vi 'workalike' with many additional features
+"winget:vim.vim" = "latest"
