@@ -1,16 +1,19 @@
-uname=`uname`
-
-# install basic module
-case $uname in
-  Darwin)
+case ${OSTYPE} in
+  darwin*)
     SSH_ASKPASS=${HOME}/bin/ssh-askpass-mac
     ;;
 esac
 
-SSH_AGENT_PATH=`which ssh-agent`
-SSH_AGENT_COUNT=`ps x | grep $SSH_AGENT_PATH | grep -v grep | cut -d ' ' -f 1 | wc -l`
+# macOS (launchd) and agent forwarding already set SSH_AUTH_SOCK.
+# Elsewhere, such as WSL2, start one agent and share it between shells.
+if [[ -z "$SSH_AUTH_SOCK" && -d ~/.ssh ]] && (( $+commands[ssh-agent] )); then
+  [[ -f ~/.ssh/agent.env ]] && source ~/.ssh/agent.env
 
-if [ $SSH_AGENT_COUNT -eq 0 ]; then
-  eval "$($SSH_AGENT_PATH)"
-  find ~/.ssh | grep -E "/id_(rsa\\.[^/]+|ed25519[^/]*)$" | grep -v "\\.pub$" | xargs ssh-add
+  # ssh-add exits with 2 when it cannot connect to the agent
+  ssh-add -l > /dev/null 2>&1
+  if (( $? == 2 )); then
+    (umask 077; ssh-agent -s | grep -v '^echo' > ~/.ssh/agent.env)
+    source ~/.ssh/agent.env
+    find ~/.ssh | grep -E "/id_(rsa\.[^/]+|ed25519[^/]*)$" | grep -v "\.pub$" | xargs ssh-add
+  fi
 fi
