@@ -22,7 +22,7 @@ if [[ -f "${HOME}/.zplug/init.zsh" ]]; then
   # hisotry
   zplug "zsh-users/zsh-history-substring-search", lazy:true
 
-  if ! zplug check --verbose; then
+  if ! zplug check; then
     zplug install
   fi
 
