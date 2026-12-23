@@ -18,7 +18,8 @@ case $uname in
   Linux)
     if [ -f /etc/debian_version ]; then
       sudo apt-get update
-      # git-delta is required by interactive.diffFilter in git/gitconfig
+      # git-delta is required by interactive.diffFilter in git/gitconfig,
+      # and bubblewrap and socat by the sandbox in claude/settings.json
       sudo apt-get install -y \
         build-essential ca-certificates git zsh curl file sudo unzip xz-utils vim tmux \
         zlib1g-dev libssl-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev \
@@ -31,7 +32,8 @@ case $uname in
         git-delta \
         imagemagick \
         ripgrep \
-        rclone
+        rclone \
+        bubblewrap socat
       # only Ubuntu has language packs
       sudo apt-get install -y language-pack-en language-pack-ja || echo "not found language packs"
     elif [ -f /etc/redhat-release ]; then
