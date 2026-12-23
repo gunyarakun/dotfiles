@@ -1,0 +1,71 @@
+name: bootstrap
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # avoid GitHub API rate limits while mise resolves tools
+  GITHUB_TOKEN: ${{ github.token }}
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./install
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+      - run: mise bootstrap --yes --force-dotfiles
+      # a second run must change nothing and still succeed
+      - run: mise bootstrap --yes
+      - run: zsh -ic 'command -v node starship delta difft'
+        env:
+          TERM: xterm-256color
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+      # Homebrew and App Store packages take too long, and mas needs an account
+      - run: mise bootstrap --yes --force-dotfiles --only dotfiles
+      - run: mise bootstrap --dry-run
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+      # GUI apps are not installed here; only check that the entries are valid
+      - run: mise bootstrap packages apply --dry-run
+      - run: mise bootstrap --yes --force-dotfiles --skip packages
+      - run: mise bootstrap --yes --skip packages
+      - name: Check links and the PowerShell profile
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($p in '.gitconfig', '.vimrc', '.vim', 'vimfiles', '.config/starship.toml', '.claude/skills/humanizer') {
+            $item = Get-Item -Force (Join-Path $HOME $p)
+            if (-not $item.LinkType) { throw "$p is not a link" }
+          }
+          pwsh -Command 'if (-not (Test-Path Function:\mise)) { throw "mise is not activated" }; node --version; difft --version'
+          if ($LASTEXITCODE) { throw 'profile check failed' }
