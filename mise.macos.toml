@@ -48,8 +48,6 @@ stderr_path = "~/Library/Logs/mise-packages-upgrade.log"
 "brew-cask:docker-desktop" = "latest"
 # Client for the Dropbox cloud storage service
 "brew-cask:dropbox" = "latest"
-# UI toolkit for building applications for mobile, web and desktop
-"brew-cask:flutter" = "latest"
 # Programming font used by Ghostty and VS Code
 "brew-cask:font-udev-gothic" = "latest"
 # Terminal emulator that uses platform-native UI and GPU acceleration
