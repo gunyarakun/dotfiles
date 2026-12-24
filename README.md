@@ -37,6 +37,7 @@ mise trust
 mise bootstrap
 ```
 
+- Accept the source agreements when the first `winget` command asks: `mise bootstrap` fails until they are accepted.
 - Install [UDEV Gothic](https://github.com/yuru7/udev-gothic) by hand: winget does not have it.
 - Claude Code has no sandbox on Windows itself, so commands run unsandboxed there. Use WSL2 for the sandbox.
 

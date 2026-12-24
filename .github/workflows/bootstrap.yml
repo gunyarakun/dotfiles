@@ -56,8 +56,6 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           install: false
-      # GUI apps are not installed here; only check that the entries are valid
-      - run: mise bootstrap packages apply --dry-run
       - run: mise bootstrap --yes --force-dotfiles --skip packages
       - run: mise bootstrap --yes --skip packages
       - name: Check links and the PowerShell profile
@@ -69,3 +67,11 @@ jobs:
           }
           pwsh -Command 'if (-not (Test-Path Function:\mise)) { throw "mise is not activated" }; node --version; difft --version'
           if ($LASTEXITCODE) { throw 'profile check failed' }
+      # GUI apps are not installed here; only check that the entries are valid.
+      # winget fails until the msstore terms are accepted, and no package needs it.
+      - name: Check winget packages
+        if: ${{ !cancelled() }}
+        run: |
+          winget source remove msstore
+          if ($LASTEXITCODE) { throw 'could not remove the msstore source' }
+          mise bootstrap packages apply --dry-run
